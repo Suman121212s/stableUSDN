@@ -1,16 +1,14 @@
 import { ArrowLeft, Mail } from "lucide-react";
 import { useState } from "react";
-import { base44 } from "@/api/base44Client";
+import { supabase } from "@/lib/supabase";
 import { AuthLayout } from "@/components/auth/AuthLayout";
 import { AuthLink, SubmitButton } from "@/components/auth/parts";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { safeReturnTo } from "@/lib/authReturnTo";
 
 // The /forgot-password page. Always ends in the generic "if an account exists"
-// message: the API does not reveal whether the email is registered, and neither should the UI.
+// message: Supabase does not reveal whether the email is registered either.
 export function ForgotPasswordPage() {
-  const returnTo = safeReturnTo();
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
@@ -19,7 +17,9 @@ export function ForgotPasswordPage() {
     e.preventDefault();
     setBusy(true);
     try {
-      await base44.auth.resetPasswordRequest(email);
+      await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: `${window.location.origin}/reset-password`,
+      });
     } catch {
       // Same outcome either way.
     } finally {
@@ -47,7 +47,7 @@ export function ForgotPasswordPage() {
         </form>
       )}
       <p className="mt-6 text-center text-sm text-muted-foreground">
-        <AuthLink to="/login" returnTo={returnTo}>
+        <AuthLink to="/login">
           <ArrowLeft className="mr-1 inline h-3 w-3" aria-hidden="true" />
           Back to log in
         </AuthLink>
