@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { Image } from "@/components/ui/image";
+
 
 const STACK_IMAGE =
-  "https://media.base44.com/images/public/6b214ed9ef86c89741c01761/1c98095d749047a50b41c0135c34a3c5_generated_e19670cc.png";
+  "https://images.pexels.com/photos/4800693/pexels-photo-4800693.jpeg?auto=compress&cs=tinysrgb&h=650&w=940";
 
 const FACTS = [
   ["Mint fee", "0.00%"],
@@ -56,7 +56,7 @@ export default function Intro() {
 
           <div className="lg:col-span-6">
             <div className="relative overflow-hidden border border-border bg-card">
-              <Image
+              <img
                 src={STACK_IMAGE}
                 alt="Layered glass blocks representing the USDN reserve ledger"
                 className="h-[320px] w-full object-cover sm:h-[420px]"

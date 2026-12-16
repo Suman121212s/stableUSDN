@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { base44 } from "@/api/base44Client";
+import { supabase } from "@/lib/supabase";
 import { Check, Loader2 } from "lucide-react";
 
 const INTERESTS = [
@@ -33,14 +33,14 @@ export default function ContactForm() {
     setState("sending");
     setError("");
     try {
-      await base44.entities.ContactMessage.create({
+      const { error: dbError } = await supabase.from("contact_messages").insert({
         name: form.name.trim(),
         email: form.email.trim(),
         organization: form.organization.trim(),
         interest: form.interest,
         message: form.message.trim(),
-        status: "new",
       });
+      if (dbError) throw dbError;
       setForm(EMPTY);
       setState("sent");
     } catch (err) {

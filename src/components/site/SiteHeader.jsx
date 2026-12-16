@@ -89,6 +89,12 @@ export default function SiteHeader() {
             Contact
           </Link>
           <Link
+            to="/login"
+            className="bevel border border-primary/40 px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-primary transition-colors hover:bg-primary/10"
+          >
+            Sign in
+          </Link>
+          <Link
             to="/contact"
             className="bevel bg-primary px-5 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-primary-foreground transition-opacity hover:opacity-85"
           >
@@ -122,13 +128,22 @@ export default function SiteHeader() {
               </Link>
             ))}
           </nav>
-          <Link
-            to="/contact"
-            onClick={() => setOpen(false)}
-            className="mt-8 block bg-primary px-5 py-4 text-center font-mono text-xs font-semibold uppercase tracking-[0.2em] text-primary-foreground"
-          >
-            Mint USDN
-          </Link>
+          <div className="mt-8 grid grid-cols-2 gap-3">
+            <Link
+              to="/login"
+              onClick={() => setOpen(false)}
+              className="border border-primary/40 px-5 py-4 text-center font-mono text-xs uppercase tracking-[0.2em] text-primary"
+            >
+              Sign in
+            </Link>
+            <Link
+              to="/contact"
+              onClick={() => setOpen(false)}
+              className="bg-primary px-5 py-4 text-center font-mono text-xs font-semibold uppercase tracking-[0.2em] text-primary-foreground"
+            >
+              Mint USDN
+            </Link>
+          </div>
         </div>
       )}
     </header>

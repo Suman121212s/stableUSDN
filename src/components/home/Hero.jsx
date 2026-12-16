@@ -1,10 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import { Image } from "@/components/ui/image";
+const HERO_IMAGE =
+  "https://images.pexels.com/photos/32655956/pexels-photo-32655956.jpeg?auto=compress&cs=tinysrgb&h=650&w=940";
 import { statusFacts } from "@/lib/siteData";
 
-const HERO_IMAGE =
-  "https://media.base44.com/images/public/6b214ed9ef86c89741c01761/0d47bf51cd7312b664c380c438ee14da_generated_d26dde3f.png";
+
 
 export default function Hero() {
   return (
@@ -57,7 +57,7 @@ export default function Hero() {
           <div className="lg:col-span-5">
             <div className="relative">
               <div className="relative overflow-hidden border border-border bg-card">
-                <Image
+                <img
                   src={HERO_IMAGE}
                   alt="Macro rendering of the USDN reserve vault mechanism"
                   className="h-[300px] w-full object-cover sm:h-[380px] lg:h-[440px]"
