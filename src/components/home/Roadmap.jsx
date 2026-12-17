@@ -8,7 +8,7 @@ const DOT = {
 
 export default function Roadmap() {
   return (
-    <section className="border-b border-border bg-black/30">
+    <section className="border-b border-border bg-muted/40">
       <div className="mx-auto max-w-[1400px] px-6 py-20 lg:px-10 lg:py-28">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>

@@ -20,6 +20,13 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      try {
+        var t = localStorage.getItem("usdn-theme");
+        var dark = t ? t === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (dark) document.documentElement.classList.add("dark");
+      } catch (e) {}
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

@@ -3,7 +3,7 @@ import { targetReserves } from "@/lib/siteData";
 
 export default function ReservePreview() {
   return (
-    <section className="border-b border-border bg-black/30">
+    <section className="border-b border-border bg-muted/40">
       <div className="mx-auto max-w-[1400px] px-6 py-20 lg:px-10 lg:py-28">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">

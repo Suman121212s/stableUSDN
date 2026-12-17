@@ -69,11 +69,11 @@ export default function Hero() {
                     <p className="font-mono text-[9px] uppercase tracking-[0.28em] text-muted-foreground">
                       Reference rate
                     </p>
-                    <p className="mt-1 font-mono text-2xl tracking-tight text-foreground">
+                    <p className="mt-1 font-mono text-2xl tracking-tight text-white">
                       1 USDN = $1.00
                     </p>
                   </div>
-                  <span className="border border-primary/40 bg-black/60 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.2em] text-primary">
+                  <span className="border border-primary/40 bg-background/80 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.2em] text-primary">
                     Target peg
                   </span>
                 </div>

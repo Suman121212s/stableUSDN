@@ -4,6 +4,46 @@
 
 @layer base {
   :root {
+    --background: 0 0% 100%;
+    --foreground: 160 15% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 160 15% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 160 15% 12%;
+    --primary: 152 65% 30%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 150 12% 96%;
+    --secondary-foreground: 160 15% 12%;
+    --muted: 150 12% 96%;
+    --muted-foreground: 155 8% 42%;
+    --accent: 150 12% 96%;
+    --accent-foreground: 160 15% 12%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 150 10% 88%;
+    --input: 150 10% 82%;
+    --ring: 152 65% 30%;
+    --chart-1: 152 65% 30%;
+    --chart-2: 200 20% 55%;
+    --chart-3: 160 25% 40%;
+    --chart-4: 155 45% 22%;
+    --chart-5: 210 15% 45%;
+    --radius: 0.25rem;
+    --font-heading: "IBM Plex Mono", ui-monospace, monospace;
+    --font-body: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "IBM Plex Mono", ui-monospace, monospace;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 160 15% 12%;
+    --sidebar-primary: 152 65% 30%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 150 12% 96%;
+    --sidebar-accent-foreground: 160 15% 12%;
+    --sidebar-border: 150 10% 88%;
+    --sidebar-ring: 152 65% 30%;
+  }
+
+  .dark {
     --background: 0 0% 3.1%;
     --foreground: 0 0% 100%;
     --card: 0 0% 5.9%;
@@ -28,41 +68,6 @@
     --chart-3: 217 33% 30%;
     --chart-4: 155 60% 32%;
     --chart-5: 215 15% 45%;
-    --radius: 0.25rem;
-    --font-heading: "IBM Plex Mono", ui-monospace, monospace;
-    --font-body: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
-    --font-display: "IBM Plex Mono", ui-monospace, monospace;
-    --font-mono: "JetBrains Mono", ui-monospace, monospace;
-    --sidebar-background: 0 0% 5.9%;
-    --sidebar-foreground: 0 0% 100%;
-    --sidebar-primary: 155 100% 50%;
-    --sidebar-primary-foreground: 0 0% 3.1%;
-    --sidebar-accent: 217 33% 12%;
-    --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 217 33% 17.5%;
-    --sidebar-ring: 155 100% 50%;
-  }
-
-  .dark {
-    --background: 0 0% 3.1%;
-    --foreground: 0 0% 100%;
-    --card: 0 0% 5.9%;
-    --card-foreground: 0 0% 100%;
-    --popover: 0 0% 5.9%;
-    --popover-foreground: 0 0% 100%;
-    --primary: 155 100% 50%;
-    --primary-foreground: 0 0% 3.1%;
-    --secondary: 217 33% 12%;
-    --secondary-foreground: 0 0% 100%;
-    --muted: 217 33% 12%;
-    --muted-foreground: 215 20% 65%;
-    --accent: 217 33% 12%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 217 33% 17.5%;
-    --input: 217 33% 20%;
-    --ring: 155 100% 50%;
   }
 }
 
@@ -83,6 +88,10 @@
   }
 
   ::selection {
+    background: hsl(152 65% 30% / 0.22);
+  }
+
+  .dark ::selection {
     background: hsl(155 100% 50% / 0.25);
     color: #fff;
   }
@@ -90,6 +99,16 @@
 
 @layer utilities {
   .ledger-grid {
+    background-image: repeating-linear-gradient(
+      to right,
+      hsl(160 15% 30% / 0.1) 0px,
+      hsl(160 15% 30% / 0.1) 1px,
+      transparent 1px,
+      transparent 8.3333%
+    );
+  }
+
+  .dark .ledger-grid {
     background-image: repeating-linear-gradient(
       to right,
       hsl(217 33% 40% / 0.16) 0px,
@@ -100,7 +119,11 @@
   }
 
   .hairline {
-    border-top: 1px solid hsl(217 33% 17.5%);
+    border-top: 1px solid hsl(150 10% 88%);
+  }
+
+  .dark .hairline {
+    border-top-color: hsl(217 33% 17.5%);
   }
 
   .bevel {
@@ -116,8 +139,12 @@
   }
 
   .scan-line {
-    background: linear-gradient(90deg, transparent, hsl(155 100% 50% / 0.9), transparent);
+    background: linear-gradient(90deg, transparent, hsl(152 65% 30% / 0.7), transparent);
     animation: scan 3.2s linear infinite;
+  }
+
+  .dark .scan-line {
+    background: linear-gradient(90deg, transparent, hsl(155 100% 50% / 0.9), transparent);
   }
 }
 
@@ -125,11 +152,9 @@
   0%,
   100% {
     opacity: 1;
-    box-shadow: 0 0 0 0 hsl(155 100% 50% / 0.5);
   }
   50% {
     opacity: 0.55;
-    box-shadow: 0 0 12px 2px hsl(155 100% 50% / 0.35);
   }
 }
 

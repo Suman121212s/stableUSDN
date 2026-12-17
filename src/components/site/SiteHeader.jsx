@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
+import { ThemeToggle } from "@/components/site/ThemeToggle";
 
 const NAV = [
   { label: "About", to: "/about" },
@@ -19,7 +20,7 @@ function TickerStrip() {
     ["Attestation", "Monthly"],
   ];
   return (
-    <div className="hidden border-b border-border bg-black/60 md:block">
+    <div className="hidden border-b border-border bg-muted/40 md:block">
       <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-8 px-6 py-2 lg:px-10">
         <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-muted-foreground">
           NIS Tech · Issuance status
@@ -82,6 +83,7 @@ export default function SiteHeader() {
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
+          <ThemeToggle />
           <Link
             to="/contact"
             className="bevel border border-border px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-foreground transition-colors hover:border-primary/50 hover:text-primary"
@@ -102,15 +104,18 @@ export default function SiteHeader() {
           </Link>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          className="grid h-10 w-10 place-items-center border border-border text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary lg:hidden"
-        >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        <div className="flex items-center gap-2 lg:hidden">
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            className="grid h-10 w-10 place-items-center border border-border text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       {open && (

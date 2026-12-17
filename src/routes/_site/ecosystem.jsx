@@ -106,7 +106,7 @@ function EcosystemPage() {
         </div>
       </section>
 
-      <section className="border-b border-border bg-black/30">
+      <section className="border-b border-border bg-muted/40">
         <div className="mx-auto max-w-[1400px] px-6 py-20 lg:px-10 lg:py-28">
           <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-primary">
             Why venues choose USDN

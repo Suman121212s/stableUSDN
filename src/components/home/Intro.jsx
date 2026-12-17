@@ -61,7 +61,7 @@ export default function Intro() {
                 alt="Layered glass blocks representing the USDN reserve ledger"
                 className="h-[320px] w-full object-cover sm:h-[420px]"
               />
-              <div className="absolute inset-x-0 bottom-0 border-t border-border bg-black/70 px-5 py-4 backdrop-blur">
+              <div className="absolute inset-x-0 bottom-0 border-t border-border bg-background/80 px-5 py-4 backdrop-blur">
                 <p className="font-mono text-[9px] uppercase tracking-[0.26em] text-muted-foreground">
                   Reserve model
                 </p>
